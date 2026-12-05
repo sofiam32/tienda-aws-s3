@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Tienda AWS</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f0f2f5; color: #232f3e; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .caja { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        h1 { text-align: center; color: #232f3e; }
+        h1 span { color: #ff9900; }
+        h3 { margin-top: 0; border-bottom: 2px solid #ff9900; padding-bottom: 6px; }
+        input, select, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; font-size: 15px; }
+        button { background-color: #ff9900; color: #232f3e; font-weight: bold; border: none; cursor: pointer; margin-top: 15px; }
+        button:hover { background-color: #e68a00; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f8f9fa; padding: 12px; border-left: 4px solid #ff9900; margin-bottom: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+        .estado { padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; cursor: pointer; user-select: none; }
+        .preparacion { background-color: #fff3cd; color: #856404; }
+        .enviado { background-color: #cce5ff; color: #004085; }
+        .entregado { background-color: #d4edda; color: #155724; cursor: default; }
+    </style>
+</head>
+<body>
+
+    <h1>Mi Tienda <span>AWS</span></h1>
+
+    <div class="caja">
+        <h3>Crear Pedido</h3>
+        <input type="text" id="cliente" placeholder="Tu nombre">
+        <select id="producto">
+            <option value="Camiseta AWS">Camiseta AWS - 15€</option>
+            <option value="Taza Cloud">Taza Cloud - 10€</option>
+            <option value="Sudadera Serverless">Sudadera Serverless - 30€</option>
+        </select>
+        <button onclick="crearPedido()">Realizar Pedido</button>
+    </div>
+
+    <div class="caja">
+        <h3>Mis Pedidos <small style="font-size: 12px; font-weight: normal; color: #666;">(haz clic en el estado para avanzar)</small></h3>
+        <ul id="listaPedidos">
+            <li>
+                <span><b>#1</b> Ana — Camiseta AWS</span>
+                <span class="estado entregado">Entregado</span>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        let contador = 2;
+
+        function crearPedido() {
+            const nombre = document.getElementById("cliente").value || "Anónimo";
+            const prod = document.getElementById("producto").value;
+            const lista = document.getElementById("listaPedidos");
+
+            lista.innerHTML += `
+                <li>
+                    <span><b>#${contador}</b> ${nombre} — ${prod}</span>
+                    <span class="estado preparacion" onclick="cambiarEstado(this)">En preparación</span>
+                </li>`;
+            contador++;
+            document.getElementById("cliente").value = "";
+        }
+
+        function cambiarEstado(etiqueta) {
+            if (etiqueta.innerText === "En preparación") {
+                etiqueta.innerText = "Enviado";
+                etiqueta.className = "estado enviado";
+            } else if (etiqueta.innerText === "Enviado") {
+                etiqueta.innerText = "Entregado";
+                etiqueta.className = "estado entregado";
+                etiqueta.onclick = null;
+            }
+        }
+    </script>
+
+</body>
+</html>
